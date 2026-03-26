@@ -1,9 +1,10 @@
+import 'react-native-gesture-handler';
 import * as React from 'react';
 import { NavigationContainer, DrawerActions } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import StartingScreen from './screens/employee_screens/StartingScreen';
 import EmployeeLogin from './screens/loginscreens/EmployeeLogin';
@@ -256,6 +257,7 @@ function AppNavigator() {
                         <Stack.Screen name="ManagerLogin">
                             {props => <ManagerLogin {...props} setRole={setRole} />}
                         </Stack.Screen>
+                        <Stack.Screen name="AddNewEmployee" component={AddNewEmployee} />
                     </>
                 ) : (
                     // <>

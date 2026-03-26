@@ -108,6 +108,20 @@ const EmployeeLogin = ({ setRole, navigation }) => {
           />
           {error ? <Text className="py-1.5 text-center text-red-500 text-[15px] font-medium">{error}</Text> : null}
           {/* <Button title="Login" onPress={handleLogin} disabled={loading} /> */}
+          <TouchableOpacity 
+            style={[styles.button, { backgroundColor: '#4CAF50', marginBottom: 5 }]} 
+            onPress={() => {
+              const demoData = {
+                employeeId: '101',
+                username: 'emilys',
+                password: 'emilyspass'
+              }
+              dispatch(loginUser({ username: demoData.username, password: demoData.password }));
+              setRole('employee');
+            }}
+          >
+            <Text style={styles.buttonText}>Quick Demo Login (Employee)</Text>
+          </TouchableOpacity>
           <TouchableOpacity style={styles.button} onPress={handleSubmit(onSubmit)} disabled={loading}>
             <Text style={styles.buttonText}>Login</Text>
           </TouchableOpacity>
